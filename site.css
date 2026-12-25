@@ -99,7 +99,7 @@ html:not(.mo) .wipe-view .real{clip-path:inset(0 0 0 50%)}html:not(.mo) .wipe-ed
 .cover h1{font-size:clamp(40px,8vw,146px);line-height:.95;font-weight:700;font-stretch:116%;max-width:11em;margin:12px 0 0;overflow-wrap:break-word}
 .cover .eyebrow{font-size:16px;font-weight:600}.cover .text-link{position:absolute;top:96px;left:var(--gutter);color:#fff}
 body:has(.cover) .site-nav:not(.scrolled){color:#fff}
-.cover.sheet-cover{background:#f5f6f4;color:var(--ink)}.cover.sheet-cover:after{background:linear-gradient(transparent 40%,#f5f6f4 86%)}.cover.sheet-cover .text-link{color:var(--ink)}.cover.sheet-cover figure img{object-fit:contain;mix-blend-mode:multiply;padding:90px 6vw 0}
+.cover.sheet-cover{background:#fff;color:var(--ink)}.cover.sheet-cover:after{background:linear-gradient(transparent 62%,#fff 86%)}.cover.sheet-cover .text-link{color:var(--ink)}.cover.sheet-cover figure img{object-fit:contain;mix-blend-mode:multiply;padding:90px 6vw 0}
 body:has(.sheet-cover) .site-nav:not(.scrolled){color:var(--ink)}
 .brief{padding:clamp(60px,8vw,130px) var(--gutter)}.brief .project-introduction{margin:0}.brief .lead,.project-introduction>.lead{font-size:clamp(20px,2vw,31px);line-height:1.42;max-width:26em}
 .project-introduction dl>div{grid-template-columns:100px 1fr}.project-introduction dt{font-size:14px;text-transform:none;letter-spacing:0}
@@ -126,3 +126,5 @@ body:has(.sheet-cover) .site-nav:not(.scrolled){color:var(--ink)}
 
 /* Technical archive and CV open without a cover */
 main>.project-heading{padding-top:150px}
+.panel.light{background:#fff;color:var(--ink)}.panel.light figure{inset:60px 0 20%}.panel.light figure img{object-fit:contain}.panel.light:after{background:linear-gradient(transparent 58%,#fff 84%)}
+@media(max-width:899px){.panel.light figure{inset:60px 0 38%}}

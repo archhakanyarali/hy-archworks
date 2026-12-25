@@ -47,7 +47,6 @@
   function frame(time) {
     lenis?.raf(time);
     const y = scrollY, still = paused();
-    nav?.classList.toggle('scrolled', y > 40);
     mx += (tx - mx) * .06; my += (ty - my) * .06;
     root.style.setProperty('--mx', still ? 0 : mx.toFixed(4));
     root.style.setProperty('--my', still ? 0 : my.toFixed(4));
@@ -88,6 +87,8 @@
   if (dialog) new MutationObserver(() => dialog.open ? lenis?.stop() : lenis?.start()).observe(dialog, { attributes: true, attributeFilter: ['open'] });
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  const solid = () => nav?.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true }); solid();
   let last = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== last || wide.matches) { last = innerWidth; measure(); } });
   addEventListener('load', measure);
