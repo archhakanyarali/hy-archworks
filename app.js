@@ -3,8 +3,8 @@
   'use strict';
   const $ = (s, p = document) => p.querySelector(s);
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
-  let language = 'tr';
-  try { language = localStorage.getItem('hy-language') || (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (_) {}
+  let language = window.parent.__hyLanguage || 'tr';
+  try { language = window.parent.__hyLanguage || localStorage.getItem('hy-language') || (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (_) {}
   if (!['tr', 'en'].includes(language)) language = 'tr';
   const caption = el => el?.dataset[language === 'tr' ? 'captionTr' : 'captionEn'] || '';
   let galleryIndex = 0;
@@ -29,7 +29,7 @@
     updateMotionLabel();
   }
   $$('[data-language]').forEach(b => b.addEventListener('click', () => {
-    language = b.dataset.language;
+    language = b.dataset.language; window.parent.__hyLanguage = language;
     try { localStorage.setItem('hy-language', language); } catch (_) {}
     translate();
   }));
@@ -114,5 +114,15 @@
   function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;ticking=false;});}
   addEventListener('scroll',onScroll,{passive:true});
   $$('a[href$=".pdf"]').forEach(a=>a.setAttribute('download',''));
+  // Fine-pointer interactions and scroll motion, respecting reduced motion.
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+  if (finePointer.matches) {
+    $$('.work-media').forEach(el=>{
+      el.addEventListener('pointermove', e=>{if(motionPaused)return;const r=el.getBoundingClientRect();el.style.setProperty('--tilt-x',((e.clientY-r.top)/r.height-.5)*-3+'deg');el.style.setProperty('--tilt-y',((e.clientX-r.left)/r.width-.5)*3+'deg');});
+      el.addEventListener('pointerleave',()=>{el.style.setProperty('--tilt-x','0deg');el.style.setProperty('--tilt-y','0deg');});
+    });
+  }
+  const heroCopy=$('.hero-copy');
+  if(heroCopy){let queued=false;addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{heroCopy.style.transform=motionPaused?'none':`translateY(${Math.min(scrollY*.12,100)}px)`;queued=false;});},{passive:true});}
   translate();applyMotion();onScroll();
 })();
