@@ -330,42 +330,42 @@
   "galleries": {
     "project-apartment": [
       {
-        "image": "assets/archive-aks-plan-restored.png",
+        "image": "assets/archive-aks-plan-restored.webp",
         "tr": "Villa — zemin kat",
         "en": "Villa — ground floor"
       },
       {
-        "image": "assets/archive-aks-3-restored.png",
+        "image": "assets/archive-aks-3-restored.webp",
         "tr": "Villa — birinci kat",
         "en": "Villa — first floor"
       },
       {
-        "image": "assets/archive-aks-8-restored.png",
+        "image": "assets/archive-aks-8-restored.webp",
         "tr": "Villa — bodrum kat",
         "en": "Villa — basement"
       },
       {
-        "image": "assets/archive-aks-10-restored.png",
+        "image": "assets/archive-aks-10-restored.webp",
         "tr": "Çok katlı yapı — zemin kat",
         "en": "Multi-storey building — ground floor"
       },
       {
-        "image": "assets/archive-aks-11-restored.png",
+        "image": "assets/archive-aks-11-restored.webp",
         "tr": "Çok katlı yapı — birinci kat",
         "en": "Multi-storey building — first floor"
       },
       {
-        "image": "assets/archive-aks-0-restored.png",
+        "image": "assets/archive-aks-0-restored.webp",
         "tr": "Çok katlı yapı — ikinci kat",
         "en": "Multi-storey building — second floor"
       },
       {
-        "image": "assets/archive-aks-1-restored.png",
+        "image": "assets/archive-aks-1-restored.webp",
         "tr": "Çok katlı yapı — üçüncü kat",
         "en": "Multi-storey building — third floor"
       },
       {
-        "image": "assets/archive-aks-12-restored.png",
+        "image": "assets/archive-aks-12-restored.webp",
         "tr": "Çok katlı yapı — bodrum kat",
         "en": "Multi-storey building — basement"
       },
@@ -395,7 +395,7 @@
         "en": "Apartment layouts — 02"
       },
       {
-        "image": "assets/archive-aks-site-restored.png",
+        "image": "assets/archive-aks-site-restored.webp",
         "tr": "boyalı vaziyet planı",
         "en": "colored site plan"
       },
